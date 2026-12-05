@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-Medium.ttf);font-weight:500}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0A0A0E;font-family:P,sans-serif;color:#fff}
+.b{position:absolute;inset:0;padding:260px 90px 340px;box-sizing:border-box;display:none;flex-direction:column;justify-content:center}
+.lime{color:#C6FF00}.mag{color:#FF2E88}
+.h1{font-weight:800;line-height:1.02;letter-spacing:-2px}
+.tag{font-weight:700;font-size:34px;letter-spacing:4px;color:#C6FF00;margin-bottom:28px}
+.opt{display:flex;align-items:center;gap:36px;background:#fff;color:#0A0A0E;border-radius:28px;padding:34px 44px;margin:22px 0;font-weight:800;font-size:92px}
+.opt .k{width:110px;height:110px;border-radius:24px;background:#0A0A0E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:70px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.m{height:128px;border-radius:22px;background:#1C1C24;color:#fff;font-weight:800;font-size:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;border:4px solid #26262E}
+.m small{font-size:24px;font-weight:500;letter-spacing:2px}
+.m .f{position:absolute;left:0;bottom:0;height:22px;background:#C6FF00;width:0}
+.m span,.m small{position:relative}
+.on{border-color:#C6FF00!important}
+.row{display:flex;align-items:center;gap:30px;font-weight:700;font-size:62px;margin:26px 0}
+.box{width:84px;height:84px;border-radius:18px;border:6px solid #C6FF00;display:flex;align-items:center;justify-content:center;color:#0A0A0E;font-size:60px;flex:none}
+.handle{position:absolute;bottom:250px;left:90px;font-weight:500;font-size:32px;color:#9A9AAE;letter-spacing:2px}
+</style></head><body>
+
+<div class="b" id="b1">
+  <div class="tag">YIL SONU ÖZETİ</div>
+  <div class="h1" style="font-size:96px" id="b1a">Spotify Wrapped'ında</div>
+  <div class="h1 lime" style="font-size:190px" id="b1b">aralık ayı</div>
+  <div class="h1 mag" style="font-size:190px" id="b1c">nerede?</div>
+</div>
+
+<div class="b" id="b2">
+  <div class="tag">TAHMİN ET</div>
+  <div class="h1" style="font-size:96px;margin-bottom:40px">Sayım hangi gün durdu?</div>
+  <div class="opt" id="oA"><div class="k">A</div>30 Kasım</div>
+  <div class="opt" id="oB"><div class="k">B</div>15 Kasım</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:40px">
+    <div style="font-weight:500;font-size:40px;color:#C8C8D6">Cevabını yorumlara yaz</div>
+    <div class="h1 mag" style="font-size:150px" id="cd">3</div>
+  </div>
+</div>
+
+<div class="b" id="b3">
+  <div class="tag">CEVAP</div>
+  <div class="h1" style="font-size:72px">Sayım</div>
+  <div class="h1 lime" style="font-size:140px">15 Kasım'da</div>
+  <div class="h1" style="font-size:72px">durdu.</div>
+  <div class="grid" id="grid"></div>
+  <div style="font-weight:500;font-size:38px;color:#C8C8D6;margin-top:28px">2026 özeti 1 Ocak ile 15 Kasım arasındaki dinlemelerden çıktı.</div>
+</div>
+
+<div class="b" id="b4">
+  <div class="h1 mag" style="font-size:330px;letter-spacing:-8px" id="num">0</div>
+  <div class="h1" style="font-size:120px;margin-top:-20px">gün</div>
+  <div style="font-weight:700;font-size:58px;line-height:1.25;margin-top:50px">16 Kasım'dan yıl sonuna kadar dinlediklerin <span class="lime">bu yılın özetinde yok.</span></div>
+</div>
+
+<div class="b" id="b5">
+  <div class="tag">NEDEN ARALIK BEKLENMİYOR?</div>
+  <div class="h1" style="font-size:84px;margin-bottom:40px">Özetin hazırlanması haftalar sürüyor:</div>
+  <div class="row" id="r1"><div class="box" id="x1"></div>Veriler işleniyor</div>
+  <div class="row" id="r2"><div class="box" id="x2"></div>Hikâyeler tasarlanıp test ediliyor</div>
+  <div class="row" id="r3"><div class="box" id="x3"></div>Onlarca dile çevriliyor</div>
+  <div style="font-weight:500;font-size:40px;color:#C8C8D6;margin-top:50px" id="r4">Bir de şu: Bir şarkı ancak 30 saniyeyi geçince dinleme sayılıyor.</div>
+</div>
+
+<div class="b" id="b6" style="background:#FF2E88">
+  <div class="h1" style="font-size:118px;color:#0A0A0E">Son iki haftadır aynı şarkıyı dinleyen birine gönder.</div>
+  <div style="margin-top:60px;display:inline-flex;align-self:flex-start;background:#0A0A0E;color:#C6FF00;border-radius:999px;padding:26px 54px;font-weight:800;font-size:56px" id="cta">Onun şarkısı listede yok ↗</div>
+</div>
+
+<div class="handle" id="hd">@sumerolog</div>
+
+<script>
+const months=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const g=document.getElementById('grid');
+months.forEach((m,i)=>{g.insertAdjacentHTML('beforeend',`<div class="m" id="m${i}"><div class="f" id="f${i}"></div><span>${m}</span><small id="s${i}">2026</small></div>`)});
+const B=[[0,3],[3,8.5],[8.5,15],[15,20.5],[20.5,26],[26,30]];
+const cl=x=>Math.max(0,Math.min(1,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+function pop(el,t0,t){const e=ease((t-t0)/0.45);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*60}px) scale(${0.92+0.08*e})`;}
+window.render=function(t){
+  B.forEach(([a,b],i)=>{document.getElementById('b'+(i+1)).style.display=(t>=a&&t<b)?'flex':'none'});
+  document.getElementById('hd').style.color=(t>=26)?'#0A0A0E':'#9A9AAE';
+  if(t<3){pop(b1a,0,t);pop(b1b,0.35,t);pop(b1c,0.75,t);}
+  else if(t<8.5){pop(oA,3.4,t);pop(oB,3.8,t);const r=8.5-t;cd.textContent=r>3?'?':Math.ceil(r);}
+  else if(t<15){
+    const p=cl((t-9.3)/3.2)*10.5;
+    for(let i=0;i<12;i++){const fill=cl(p-i);const f=document.getElementById('f'+i);f.style.width=(fill*100)+'%';
+      const m=document.getElementById('m'+i);m.classList.toggle('on',fill>0.99);
+      if(i==11){m.style.borderColor=t>12.8?'#FF2E88':'#26262E';document.getElementById('s11').textContent=t>12.8?'SAYILMADI':'2026';document.getElementById('s11').style.color=t>12.8?'#FF2E88':''}
+      if(i==10){document.getElementById('s10').textContent=fill>0.4?'1-15 Kas':'2026'}}
+  }
+  else if(t<20.5){num.textContent=Math.round(46*ease((t-15.3)/1.4));}
+  else if(t<26){[r1,r2,r3].forEach((r,i)=>{pop(r,20.9+i*0.9,t);document.getElementById('x'+(i+1)).textContent='';
+      const x=document.getElementById('x'+(i+1));const on=t>21.3+i*0.9;x.style.background=on?'#C6FF00':'transparent';x.textContent=on?'✓':''});pop(r4,23.8,t);}
+  else{pop(cta,26.8,t);}
+};
+render(0);
+</script></body></html>
