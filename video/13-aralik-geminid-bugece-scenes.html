@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang='tr'><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-Medium.ttf);font-weight:500}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#05060F;font-family:P,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden}
+.b{position:absolute;inset:0;display:none;overflow:hidden}
+.in{position:absolute;inset:0;padding:260px 84px 340px;box-sizing:border-box;display:flex;flex-direction:column}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.y{color:#FFE500}.o{color:#FF5A1F}
+.h{font-weight:800;line-height:1.1;letter-spacing:-2px}
+.chip{display:inline-block;align-self:flex-start;background:#FFE500;color:#05060F;font-weight:800;font-size:30px;letter-spacing:3px;padding:10px 22px;border-radius:10px;margin-bottom:30px}
+.lab{position:absolute;right:84px;bottom:270px;background:rgba(5,6,15,.85);color:#FFE500;font-weight:700;font-size:24px;letter-spacing:3px;padding:8px 16px;border-radius:8px;border:2px solid #FFE500}
+.handle{position:absolute;left:84px;bottom:270px;font-weight:700;font-size:30px;letter-spacing:2px;color:#fff;z-index:9}
+.opt{display:flex;align-items:center;gap:30px;background:#fff;color:#05060F;border-radius:26px;padding:30px 38px;margin:18px 0;font-weight:800;font-size:58px;line-height:1.1}
+.opt .k{flex:none;width:96px;height:96px;border-radius:20px;background:#05060F;color:#FFE500;display:flex;align-items:center;justify-content:center;font-size:60px}
+.tl{position:relative;margin-top:40px;padding-left:70px}
+.tl:before{content:"";position:absolute;left:22px;top:20px;bottom:20px;width:8px;background:#FF5A1F;border-radius:4px}
+.st{position:relative;margin:0 0 54px}
+.st .d{position:absolute;left:-66px;top:10px;width:44px;height:44px;border-radius:50%;background:#05060F;border:8px solid #FFE500}
+.st .t{font-weight:800;font-size:74px;color:#FFE500;line-height:1}
+.st .x{font-weight:700;font-size:46px;line-height:1.2;margin-top:8px}
+.row{display:flex;align-items:center;gap:30px;margin:26px 0;font-weight:700;font-size:56px;line-height:1.15}
+.n{flex:none;width:92px;height:92px;border-radius:50%;background:#FF5A1F;color:#05060F;font-weight:800;font-size:56px;display:flex;align-items:center;justify-content:center}
+canvas{position:absolute;inset:0}
+</style></head><body><div id="stage">
+
+<!-- 1 kanca: gerçek foto -->
+<div class="b" id="b1">
+  <div class="bg" id="bg1" style="background-image:url(bg-landscape.jpg)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,15,.92) 0%,rgba(5,6,15,.75) 40%,rgba(5,6,15,0) 62%)"></div>
+  <div class="in">
+    <div class="chip" id="c1">İKİZLER METEOR YAĞMURU</div>
+    <div class="h" style="font-size:104px" id="h1a"><span class="y">Bu gece</span> gökyüzünün</div>
+    <div class="h" style="font-size:104px" id="h1b">neresine bakarsan</div>
+    <div class="h" style="font-size:104px" id="h1c">meteor görme şansın <span style="background:#FF5A1F;color:#05060F;padding:0 14px;border-radius:12px">artar?</span></div>
+  </div>
+  <div class="lab">GERÇEK FOTOĞRAF</div>
+</div>
+
+<!-- 2 tarih -->
+<div class="b" id="b2" style="background:#05060F">
+  <canvas id="cv2" width="1080" height="1920"></canvas>
+  <div class="in" style="justify-content:center">
+    <div class="chip">ZİRVE GECESİ</div>
+    <div class="h y" style="font-size:250px;letter-spacing:-8px" id="d2">13 → 14</div>
+    <div class="h" style="font-size:96px;margin-top:6px" id="d2b">Aralık'ı birbirine bağlayan gece</div>
+    <div style="font-weight:700;font-size:48px;line-height:1.3;margin-top:56px" id="d2c">Karanlık bir yerde saatte <span class="y">40-50</span> meteor. Kusursuz koşullarda <span class="o">120'ye</span> kadar.</div>
+  </div>
+</div>
+
+<!-- 3 soru -->
+<div class="b" id="b3" style="background:#FF5A1F">
+  <div class="in" style="justify-content:center">
+    <div class="h" style="font-size:110px;color:#05060F;margin-bottom:40px">Nereye bakmalı?</div>
+    <div class="opt" id="oA"><div class="k">A</div>Tam İkizler takımyıldızına</div>
+    <div class="opt" id="oB"><div class="k">B</div>Gökyüzünün geniş bir alanına</div>
+    <div class="h" style="font-size:200px;color:#05060F;margin-top:30px" id="cd">3</div>
+  </div>
+</div>
+
+<!-- 4 cevap: canlandırma -->
+<div class="b" id="b4" style="background:#05060F">
+  <canvas id="cv4" width="1080" height="1920"></canvas>
+  <div class="in">
+    <div class="chip">CEVAP: B</div>
+    <div class="h" style="font-size:78px">Meteorlar <span class="y">İkizler'den</span> çıkıyor gibi görünür,</div>
+    <div class="h" style="font-size:78px;margin-top:10px" id="a4">ama gökyüzünün <span class="o">her yerinde</span> belirir.</div>
+  </div>
+  <div class="lab">CANLANDIRMA</div>
+</div>
+
+<!-- 5 saat çizelgesi: gerçek foto -->
+<div class="b" id="b5">
+  <div class="bg" id="bg5" style="background-image:url(bg-fireball.jpg)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,15,.9) 0%,rgba(5,6,15,.7) 55%,rgba(5,6,15,.15) 100%)"></div>
+  <div class="in">
+    <div class="chip">BU GECENİN PLANI</div>
+    <div class="tl">
+      <div class="st" id="s1"><div class="d"></div><div class="t">Akşam</div><div class="x">Ay ince bir hilal,<br>erkenden batıyor.</div></div>
+      <div class="st" id="s2"><div class="d"></div><div class="t">00:00 sonrası</div><div class="x">Meteor sayısı artıyor.</div></div>
+      <div class="st" id="s3"><div class="d"></div><div class="t">02:00-03:00</div><div class="x">En iyi saatler.</div></div>
+    </div>
+  </div>
+  <div class="lab">GERÇEK FOTOĞRAF</div>
+</div>
+
+<!-- 6 ipuçları -->
+<div class="b" id="b6" style="background:#05060F">
+  <div class="in" style="justify-content:center">
+    <div class="h" style="font-size:92px;margin-bottom:30px">Şansını <span class="y">artırmak</span> için:</div>
+    <div class="row" id="r1"><div class="n">1</div>Şehir ışıklarından uzaklaş</div>
+    <div class="row" id="r2"><div class="n">2</div>Gözüne 20-30 dakika ver, alışsın</div>
+    <div class="row" id="r3"><div class="n">3</div>Telefon ekranına bakma</div>
+    <div class="row" id="r4"><div class="n">4</div>Tek noktaya dikilme, geniş bak</div>
+  </div>
+</div>
+
+<!-- 7 CTA -->
+<div class="b" id="b7" style="background:#FFE500">
+  <div class="in" style="justify-content:center">
+    <div class="h" style="font-size:124px;color:#05060F" id="ct">Bu gece dışarı çıkacağın kişiye gönder.</div>
+    <div style="margin-top:60px;align-self:flex-start;background:#05060F;color:#FFE500;border-radius:999px;padding:26px 50px;font-weight:800;font-size:52px" id="cta">Battaniyeyi sen getir ↗</div>
+  </div>
+</div>
+
+<div class="handle" id="hd">@sumerolog</div>
+</div>
+<script>
+const B=[[0,4],[4,9],[9,14],[14,19],[19,24.5],[24.5,28.5],[28.5,31]];
+window.TOTAL=31;
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3);
+function pop(id,t0,t){const el=document.getElementById(id);const e=ease((t-t0)/0.4);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*50}px)`;}
+// sabit yıldızlar
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const stars=[...Array(420)].map(()=>[rnd()*1080,rnd()*1920,rnd()*2.2+0.4,rnd()]);
+const R=[560,1150];
+const mets=[...Array(16)].map((_,i)=>{const a=rnd()*Math.PI*2;const d=200+rnd()*520;return {a,d,t0:i*0.27,len:140+rnd()*160}});
+function sky(cv,t,t0,radiant){const c=cv.getContext('2d');c.fillStyle='#05060F';c.fillRect(0,0,1080,1920);
+  stars.forEach(([x,y,r,p])=>{c.globalAlpha=0.45+0.55*Math.abs(Math.sin(t*1.5+p*9));c.fillStyle='#fff';c.beginPath();c.arc(x,y,r,0,7);c.fill()});c.globalAlpha=1;
+  if(radiant){c.strokeStyle='#FFE500';c.lineWidth=5;c.setLineDash([14,12]);c.beginPath();c.arc(R[0],R[1],60,0,7);c.stroke();c.setLineDash([]);
+    c.fillStyle='#FFE500';c.font='700 30px P';c.textAlign='center';c.fillText('İKİZLER',R[0],R[1]+110);
+    mets.forEach(m=>{const k=((t-t0-m.t0)%2.2+2.2)%2.2*(t-t0>=m.t0?1:-1);if(k<0||k>0.9)return;const p=ease(k/0.6);const fade=1-cl((k-0.5)/0.4);
+      const x1=R[0]+Math.cos(m.a)*m.d*(0.6+0.4*p),y1=R[1]+Math.sin(m.a)*m.d*(0.6+0.4*p);
+      const x0=x1-Math.cos(m.a)*m.len*p,y0=y1-Math.sin(m.a)*m.len*p;
+      const g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba(255,90,31,0)');g.addColorStop(1,`rgba(255,229,0,${fade})`);
+      c.strokeStyle=g;c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke()});}
+}
+window.render=function(t){
+  B.forEach(([a,b],i)=>{document.getElementById('b'+(i+1)).style.display=(t>=a&&t<b)?'block':'none'});
+  document.getElementById('hd').style.color=(t>=9&&t<14)||t>=28.5?'#05060F':'#fff';
+  if(t<4){pop('c1',0,t);pop('h1a',0.1,t);pop('h1b',0.4,t);pop('h1c',0.7,t);document.getElementById('bg1').style.transform=`scale(${1.12-0.08*t/4})`;}
+  else if(t<9){sky(cv2,t,4,false);pop('d2',4.1,t);pop('d2b',4.6,t);pop('d2c',5.6,t);}
+  else if(t<14){pop('oA',9.3,t);pop('oB',9.7,t);const r=14-t;cd.textContent=r>3.2?'?':Math.max(1,Math.ceil(r-0.2));}
+  else if(t<19){sky(cv4,t,14.2,true);pop('a4',15.2,t);}
+  else if(t<24.5){document.getElementById('bg5').style.transform=`scale(${1.0+0.06*(t-19)/5.5})`;pop('s1',19.3,t);pop('s2',20.6,t);pop('s3',21.9,t);}
+  else if(t<28.5){['r1','r2','r3','r4'].forEach((r,i)=>pop(r,24.7+i*0.7,t));}
+  else{pop('ct',28.5,t);pop('cta',29.1,t);}
+};
+document.fonts.ready.then(()=>render(0));
+</script></body></html>
