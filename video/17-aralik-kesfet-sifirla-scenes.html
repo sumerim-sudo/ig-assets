@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang='tr'><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-SemiBold.ttf);font-weight:600}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0B0B0F;font-family:P,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden}
+.b{position:absolute;inset:0;display:none;overflow:hidden}
+.in{position:absolute;inset:0;padding:260px 84px 340px;box-sizing:border-box;display:flex;flex-direction:column}
+.p{color:#FF2E88}.l{color:#C8FF00}
+.h{font-weight:800;line-height:1.08;letter-spacing:-2px}
+.chip{display:inline-block;align-self:flex-start;background:#C8FF00;color:#0B0B0F;font-weight:800;font-size:30px;letter-spacing:3px;padding:10px 22px;border-radius:10px;margin-bottom:24px}
+.lab{position:absolute;right:84px;bottom:270px;background:#0B0B0F;color:#C8FF00;font-weight:700;font-size:24px;letter-spacing:3px;padding:8px 16px;border-radius:8px;border:2px solid #C8FF00;z-index:8}
+.handle{position:absolute;left:84px;bottom:270px;font-weight:700;font-size:30px;letter-spacing:2px;color:#fff;z-index:9}
+/* arka plan ızgarası */
+.bgrid{position:absolute;inset:-40px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;opacity:.38}
+.bgrid div{border-radius:18px;aspect-ratio:1}
+/* telefon */
+.phone{position:absolute;left:250px;top:600px;width:580px;height:990px;border-radius:70px;background:#16161C;border:14px solid #2B2B35;box-sizing:border-box;overflow:hidden;box-shadow:0 0 0 6px #FF2E88}
+.scr{position:absolute;inset:0;display:none;padding:70px 22px 0;box-sizing:border-box}
+.notch{position:absolute;top:18px;left:50%;width:150px;height:34px;margin-left:-75px;background:#0B0B0F;border-radius:20px;z-index:5}
+.bar{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:38px;margin:4px 6px 22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.t{aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-direction:column;font-weight:800;font-size:24px;letter-spacing:1px;position:relative;overflow:hidden}
+.plate{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#FFD23F 0 34%,#fff 36% 60%,rgba(255,255,255,0) 62%);margin-bottom:6px}
+.post{border-radius:16px;height:560px;background:linear-gradient(160deg,#FF6B00,#B81D4A);display:flex;align-items:center;justify-content:center}
+.post .plate{width:300px;height:300px}
+.dots{font-size:44px;letter-spacing:4px;font-weight:800}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;color:#0B0B0F;border-radius:36px 36px 0 0;padding:20px 26px 40px;z-index:4;transform:translateY(100%)}
+.sheet .grab{width:80px;height:8px;border-radius:4px;background:#bbb;margin:0 auto 20px}
+.opt{font-weight:700;font-size:34px;padding:22px 10px;border-bottom:2px solid #e3e3e3}
+.opt.hi{color:#FF2E88;font-weight:800}
+.row{font-weight:700;font-size:32px;padding:26px 12px;border-bottom:2px solid #2B2B35;display:flex;justify-content:space-between}
+.row.hi{color:#C8FF00;font-weight:800}
+.ham{display:flex;flex-direction:column;gap:7px}.ham i{display:block;width:44px;height:6px;border-radius:3px;background:#fff}
+.av{width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,#FF2E88,#C8FF00);margin:20px auto 16px}
+.btn{background:#FF2E88;color:#0B0B0F;border-radius:18px;font-weight:800;font-size:34px;text-align:center;padding:26px 10px;margin-top:40px}
+.tap{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:8px solid #C8FF00;background:rgba(200,255,0,.25);z-index:20;opacity:0;pointer-events:none}
+.toast{position:absolute;left:30px;right:30px;bottom:40px;background:#C8FF00;color:#0B0B0F;border-radius:18px;font-weight:800;font-size:30px;padding:22px;text-align:center;z-index:6;opacity:0}
+.crumb{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.crumb span{font-weight:800;font-size:34px;padding:8px 18px;border-radius:12px;border:3px solid #444;color:#777}
+.crumb span.on{border-color:#C8FF00;color:#0B0B0F;background:#C8FF00}
+.fact{display:flex;gap:30px;align-items:flex-start;margin:30px 0;font-weight:700;font-size:56px;line-height:1.18}
+.fact .n{flex:none;width:96px;height:96px;border-radius:24px;background:#FF2E88;color:#0B0B0F;font-weight:800;font-size:58px;display:flex;align-items:center;justify-content:center}
+</style></head><body><div id="stage">
+
+<!-- 1 kanca -->
+<div class="b" id="b1">
+  <div class="bgrid" id="bg1"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,15,.95) 0%,rgba(11,11,15,.85) 55%,rgba(11,11,15,.3) 100%)"></div>
+  <div class="in">
+    <div class="chip" id="c1">KEŞFET</div>
+    <div class="h" style="font-size:108px" id="h1a">Bir tarif videosu izledin,</div>
+    <div class="h" style="font-size:108px;margin-top:10px" id="h1b">şimdi bütün Keşfet'in</div>
+    <div class="h" style="font-size:150px;margin-top:20px" id="h1c"><span style="background:#FF2E88;color:#0B0B0F;padding:0 20px;border-radius:16px">yemek mi?</span></div>
+  </div>
+</div>
+
+<!-- 2 nasıl oluyor -->
+<div class="b" id="b2">
+  <div class="in">
+    <div class="h" style="font-size:66px" id="h2">Etkileşime girdiğin içerik, sana <span class="l">önerilenleri</span> şekillendirir.</div>
+  </div>
+  <div class="phone"><div class="notch"></div>
+    <div class="scr" style="display:block"><div class="bar"><span>Keşfet</span><span style="font-size:30px;color:#FF2E88" id="cnt2"></span></div><div class="grid" id="g2"></div></div>
+  </div>
+  <div class="lab">CANLANDIRMA</div>
+</div>
+
+<!-- 3 adım 1 -->
+<div class="b" id="b3">
+  <div class="in">
+    <div class="chip">ADIM 1 · TEK TEK</div>
+    <div class="h" style="font-size:72px">Gönderide <span class="l">•••</span> → <span class="p">İlgilenmiyorum</span></div>
+  </div>
+  <div class="phone"><div class="notch"></div>
+    <div class="scr" style="display:block">
+      <div class="bar"><span style="font-size:30px">tarif_dunyasi</span><span class="dots">•••</span></div>
+      <div class="post" id="post3"><div class="plate"></div></div>
+      <div style="font-weight:700;font-size:28px;margin:20px 6px;color:#aaa">Önerilen gönderi</div>
+    </div>
+    <div class="sheet" id="sh3"><div class="grab"></div>
+      <div class="opt">Kaydet</div><div class="opt">İlgileniyorum</div><div class="opt hi" id="o3">İlgilenmiyorum</div><div class="opt" style="border:0">Bu gönderi neden gösteriliyor?</div>
+    </div>
+    <div class="toast" id="ts3">Geri bildirimin alındı ✓</div>
+  </div>
+  <div class="tap" id="tp3"></div>
+  <div class="lab">CANLANDIRMA</div>
+</div>
+
+<!-- 4 adım 2 -->
+<div class="b" id="b4">
+  <div class="in">
+    <div class="chip">ADIM 2 · HEPSİNİ SIFIRLA</div>
+    <div class="crumb"><span id="k1">Profil</span><span id="k2">≡ Menü</span><span id="k3">İçerik tercihleri</span><span id="k4">Önerilen içerikleri sıfırla</span></div>
+  </div>
+  <div class="phone"><div class="notch"></div>
+    <div class="scr" id="s41"><div class="bar"><span>profilim</span><span class="ham"><i></i><i></i><i></i></span></div><div class="av"></div>
+      <div style="text-align:center;font-weight:800;font-size:34px">Profilin</div><div class="grid" style="margin-top:30px" id="g41"></div></div>
+    <div class="scr" id="s42"><div class="bar"><span>Ayarlar</span></div>
+      <div class="row">Hesap merkezi<span>›</span></div><div class="row">Bildirimler<span>›</span></div><div class="row">Gizlilik<span>›</span></div><div class="row hi">İçerik tercihleri<span>›</span></div><div class="row">Zaman yönetimi<span>›</span></div><div class="row">Yardım<span>›</span></div></div>
+    <div class="scr" id="s43"><div class="bar"><span style="font-size:34px">İçerik tercihleri</span></div>
+      <div class="row">Hassas içerik<span>›</span></div><div class="row">Gizli kelimeler<span>›</span></div><div class="row">Takip ettiklerin<span>›</span></div><div class="row hi">Önerilen içerikleri sıfırla<span>›</span></div></div>
+    <div class="scr" id="s44"><div class="bar"><span style="font-size:34px">Sıfırlansın mı?</span></div>
+      <div style="font-weight:600;font-size:30px;line-height:1.35;color:#ddd;margin:10px 6px">Öneriler baştan başlar. İstersen önce takip ettiğin hesapları gözden geçir.</div>
+      <div class="btn" id="btn4">Önerilen içerikleri sıfırla</div></div>
+    <div class="scr" id="s45"><div class="bar"><span>Keşfet</span><span style="font-size:30px;color:#C8FF00">yeni başlangıç</span></div><div class="grid" id="g45"></div></div>
+  </div>
+  <div class="tap" id="tp4"></div>
+  <div class="lab">CANLANDIRMA</div>
+</div>
+
+<!-- 5 bilgiler -->
+<div class="b" id="b5" style="background:#FF2E88">
+  <div class="in" style="justify-content:center;color:#0B0B0F">
+    <div class="h" style="font-size:96px;margin-bottom:30px">Bilmen gerekenler</div>
+    <div class="fact" id="f1"><div class="n" style="background:#0B0B0F;color:#C8FF00">1</div>Sıfırlarken takip ettiğin hesapları gözden geçirebilirsin.</div>
+    <div class="fact" id="f2"><div class="n" style="background:#0B0B0F;color:#C8FF00">2</div>Sonra öneriler, yeni etkileşimlerine göre zamanla yeniden şekillenir.</div>
+  </div>
+</div>
+
+<!-- 6 CTA -->
+<div class="b" id="b6" style="background:#C8FF00">
+  <div class="in" style="justify-content:center">
+    <div class="h" style="font-size:118px;color:#0B0B0F" id="ct">Keşfet'ini yemek basmış birine gönder.</div>
+    <div style="margin-top:60px;align-self:flex-start;background:#0B0B0F;color:#C8FF00;border-radius:999px;padding:26px 50px;font-weight:800;font-size:52px" id="cta">Kaydet, lazım olur ↗</div>
+  </div>
+</div>
+
+<div class="handle" id="hd">@sumerolog</div>
+</div>
+<script>
+const B=[[0,4],[4,9],[9,15],[15,23.5],[23.5,28],[28,31]];
+window.TOTAL=31;
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3);
+function pop(id,t0,t){const el=document.getElementById(id);const e=ease((t-t0)/0.4);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*50}px)`;}
+const MIX=[['SPOR','#0057FF'],['MÜZİK','#7A00FF'],['KEDİ','#00A86B'],['UZAY','#1A1A6E'],['OYUN','#E00034'],['SEYAHAT','#008BA3'],['BİLİM','#5B2EFF'],['DANS','#C2007A'],['FİLM','#3D3D3D'],['MODA','#B8005C'],['TEKNO','#0066CC'],['DOĞA','#2E7D00']];
+const FOOD=['#FF6B00','#E63900','#FF8A00','#D4002A','#FF5500','#C24100'];
+function tile(food,i){return food?`<div class="t" style="background:${FOOD[i%6]}"><div class="plate"></div>TARİF</div>`:`<div class="t" style="background:${MIX[i%12][1]}">${MIX[i%12][0]}</div>`}
+function fill(id,nFood,n=12,order){const g=document.getElementById(id);let h='';for(let i=0;i<n;i++){h+=tile(order?order.indexOf(i)<nFood:i<nFood,i)}if(g._k!==nFood){g.innerHTML=h;g._k=nFood}}
+const ORD=[4,0,7,2,10,5,1,9,3,11,6,8];
+// arka plan ızgarası
+(function(){let h='';for(let i=0;i<40;i++)h+=`<div style="background:${FOOD[i%6]};display:flex;align-items:center;justify-content:center"><div class="plate" style="width:150px;height:150px"></div></div>`;bg1.innerHTML=h})();
+fill('g41',0,6);fill('g45',0,12);
+function tap(id,x,y,t0,t){const el=document.getElementById(id);const k=(t-t0)/0.6;if(k<0||k>1){el.style.opacity=0;return}el.style.left=x+'px';el.style.top=y+'px';el.style.opacity=1-k*0.8;el.style.transform=`scale(${0.6+0.7*ease(k)})`}
+function scr(n,t){[1,2,3,4,5].forEach(i=>document.getElementById('s4'+i).style.display=i==n?'block':'none')}
+window.render=function(t){
+  B.forEach(([a,b],i)=>{document.getElementById('b'+(i+1)).style.display=(t>=a&&t<b)?'block':'none'});
+  hd.style.color=(t>=23.5)?'#0B0B0F':'#fff';
+  if(t<4){pop('c1',0,t);pop('h1a',0.05,t);pop('h1b',0.35,t);pop('h1c',0.7,t);bg1.style.transform=`translateY(${-t*30}px)`;}
+  else if(t<9){pop('h2',4.05,t);const n=Math.min(12,Math.max(0,Math.ceil((t-5)/3*12)));fill('g2',n,12,ORD);cnt2.textContent=n>=12?'hepsi yemek':n+'/12 yemek';}
+  else if(t<15){const s=ease((t-11)/0.45);sh3.style.transform=`translateY(${(1-s)*100}%)`;
+    if(t<12)tap('tp3',768,715,10.3,t);else tap('tp3',540,1340,12.4,t);
+    o3.style.background=t>=12.5&&t<13.2?'#FFE0EF':'transparent';
+    if(t>=13.2){sh3.style.transform='translateY(100%)';post3.style.opacity=Math.max(0.15,1-(t-13.2)*2);ts3.style.opacity=ease((t-13.3)/0.3);}else{post3.style.opacity=1;ts3.style.opacity=0;}}
+  else if(t<23.5){
+    const st=t<17.2?1:t<19.2?2:t<21.2?3:t<22.4?4:5; scr(st,t);
+    ['k1','k2','k3','k4'].forEach((k,i)=>document.getElementById(k).className=(st>i)?'on':'');
+    if(t<17.2)tap('tp4',768,705,16.2,t);else if(t<19.2)tap('tp4',540,1120,18.2,t);else if(t<21.2)tap('tp4',540,1116,20.2,t);else if(t<22.4)tap('tp4',540,972,21.6,t);else tap('tp4',0,0,99,t);
+  }
+  else if(t<28){pop('f1',23.7,t);pop('f2',25.2,t);}
+  else{pop('ct',28,t);pop('cta',28.6,t);}
+};
+document.fonts.ready.then(()=>render(0));
+</script></body></html>
