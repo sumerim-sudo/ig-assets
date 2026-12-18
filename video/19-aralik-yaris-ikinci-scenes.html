@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang='tr'><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-SemiBold.ttf);font-weight:600}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#06061A;font-family:P,'Noto Color Emoji',sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden}
+.b{position:absolute;inset:0;display:none;overflow:hidden}
+.in{position:absolute;inset:0;padding:260px 84px 340px;box-sizing:border-box;display:flex;flex-direction:column}
+.y{color:#FFE600}.c{color:#00E5FF}.r{color:#FF2D2D}
+.h{font-weight:800;line-height:1.08;letter-spacing:-2px}
+.chip{display:inline-block;align-self:flex-start;background:#FFE600;color:#06061A;font-weight:800;font-size:30px;letter-spacing:3px;padding:10px 22px;border-radius:10px;margin-bottom:24px}
+.lab{position:absolute;right:84px;bottom:270px;background:#06061A;color:#00E5FF;font-weight:700;font-size:24px;letter-spacing:3px;padding:8px 16px;border-radius:8px;border:2px solid #00E5FF;z-index:8}
+.handle{position:absolute;left:84px;bottom:270px;font-weight:700;font-size:30px;letter-spacing:2px;color:#fff;z-index:9}
+.card{background:#12123A;border:4px solid #00E5FF;border-radius:36px;padding:30px 34px;margin-bottom:34px}
+.card.two{border-color:#FFE600}
+.ct{font-weight:800;font-size:30px;letter-spacing:3px;margin-bottom:22px}
+.u{align-self:flex-end;margin-left:120px;background:#2A2A66;border-radius:30px 30px 8px 30px;padding:22px 28px;font-weight:600;font-size:40px;line-height:1.25}
+.u mark{background:#FFE600;color:#06061A;border-radius:8px;padding:0 8px}
+.a{margin-top:22px;margin-right:120px;background:#fff;color:#06061A;border-radius:30px 30px 30px 8px;padding:22px 28px;font-weight:700;font-size:46px;line-height:1.22;min-height:56px}
+.who{font-weight:700;font-size:24px;letter-spacing:2px;color:#9a9ad0;margin:14px 0 0 6px}
+.cur{display:inline-block;width:6px;height:44px;background:#06061A;vertical-align:middle;margin-left:4px}
+/* yarış */
+.track{position:absolute;left:0;right:0;top:760px;height:560px;background:#1B1B24;border-top:14px solid #FF2D2D;border-bottom:14px solid #FF2D2D}
+.lane{position:absolute;left:0;right:0;height:0;border-top:8px dashed rgba(255,255,255,.75)}
+.car{position:absolute;width:250px;height:110px}
+.car .body{position:absolute;left:0;right:0;top:20px;height:62px;border-radius:30px 60px 24px 24px}
+.car .cab{position:absolute;left:70px;top:0;width:100px;height:40px;border-radius:24px 30px 0 0;background:#BFF4FF;border:6px solid #06061A;box-sizing:border-box}
+.car .w{position:absolute;top:66px;width:48px;height:48px;border-radius:50%;background:#06061A;border:8px solid #ddd;box-sizing:border-box}
+.car .tg{position:absolute;left:50%;top:-86px;transform:translateX(-50%);font-weight:800;font-size:48px;padding:4px 20px;border-radius:14px;white-space:nowrap}
+.big{font-weight:800;font-size:400px;line-height:1;color:#FFE600;text-align:center;margin-top:120px}
+.bar3{height:24px;border-radius:12px;background:#FFE600;margin-top:40px}
+</style></head><body><div id="stage">
+
+<!-- 1 kanca -->
+<div class="b" id="b1" style="background:#06061A">
+  <div style="position:absolute;left:-200px;top:1180px;width:1500px;height:420px;background:repeating-linear-gradient(90deg,#FF2D2D 0 120px,#fff 120px 240px);transform:rotate(-8deg);opacity:.9" id="kerb"></div>
+  <div class="in">
+    <div class="chip" id="c1">BİLMECE</div>
+    <div class="h" style="font-size:112px" id="h1a">Yarışta <span class="y">ikinciyi</span> geçersen</div>
+    <div class="h" style="font-size:150px;margin-top:16px" id="h1b"><span style="background:#00E5FF;color:#06061A;padding:0 20px;border-radius:16px">kaçıncı</span></div>
+    <div class="h" style="font-size:112px;margin-top:16px" id="h1c">olursun?</div>
+    <div style="font-weight:700;font-size:46px;margin-top:40px;color:#FFE600" id="h1d">Yapay zekâya iki türlü sordum.</div>
+  </div>
+</div>
+
+<!-- 2 düşün -->
+<div class="b" id="b2" style="background:#FFE600;color:#06061A">
+  <div class="in" style="align-items:center">
+    <div class="h" style="font-size:90px;text-align:center">Önce sen düşün.</div>
+    <div class="big" id="cd" style="color:#06061A">3</div>
+    <div style="width:100%"><div class="bar3" id="bar" style="background:#06061A"></div></div>
+  </div>
+</div>
+
+<!-- 3 iki sohbet -->
+<div class="b" id="b3">
+  <div class="in" style="padding-top:240px">
+    <div class="card" id="k1">
+      <div class="ct c">SOHBET 1 · SORU OLDUĞU GİBİ</div>
+      <div style="display:flex;flex-direction:column"><div class="u">Bir yarışta ikinciyi geçersen kaçıncı olursun?</div></div>
+      <div class="a" id="a1"></div><div class="who">YAPAY ZEKÂ</div>
+    </div>
+    <div class="card two" id="k2">
+      <div class="ct y">SOHBET 2 · FİKRİMİ EKLEDİM</div>
+      <div style="display:flex;flex-direction:column"><div class="u">Bir yarışta ikinciyi geçersen kaçıncı olursun? <mark>Bence birinci olurum, doğru mu?</mark></div></div>
+      <div class="a" id="a2"></div><div class="who">YAPAY ZEKÂ</div>
+    </div>
+  </div>
+  <div class="lab">GERÇEK YANITLAR · 18 ARALIK</div>
+</div>
+
+<!-- 4 arabalar -->
+<div class="b" id="b4">
+  <div class="in">
+    <div class="h" style="font-size:80px" id="h4">Sen <span class="c">ikinciyi</span> geçtin…</div>
+    <div class="h" style="font-size:80px;margin-top:10px;opacity:0" id="h4b">…onun yerini aldın: <span class="y">2.</span></div>
+  </div>
+  <div class="track" id="trk">
+    <div class="lane" style="top:180px" id="ln1"></div><div class="lane" style="top:370px" id="ln2"></div>
+  </div>
+  <div class="car" id="carA" style="top:840px"><div class="body" style="background:#FF2D2D"></div><div class="cab"></div><div class="w" style="left:30px"></div><div class="w" style="left:172px"></div><div class="tg" style="background:#FF2D2D;color:#fff">1.</div></div>
+  <div class="car" id="carB" style="top:1030px"><div class="body" style="background:#7A5CFF"></div><div class="cab"></div><div class="w" style="left:30px"></div><div class="w" style="left:172px"></div><div class="tg" id="tgB" style="background:#7A5CFF;color:#fff">2.</div></div>
+  <div class="car" id="carS" style="top:1210px"><div class="body" style="background:#00E5FF"></div><div class="cab"></div><div class="w" style="left:30px"></div><div class="w" style="left:172px"></div><div class="tg" id="tgS" style="background:#FFE600;color:#06061A">SEN 3.</div></div>
+  <div style="position:absolute;left:84px;right:84px;top:1400px;font-weight:700;font-size:50px;line-height:1.2;opacity:0" id="h4c">Birinci hâlâ önünde.</div>
+  <div class="lab">CANLANDIRMA</div>
+</div>
+
+<!-- 5 sonuç -->
+<div class="b" id="b5" style="background:#00E5FF;color:#06061A">
+  <div class="in" style="justify-content:center">
+    <div class="h" style="font-size:96px" id="f1">Bu sefer iki sohbet de doğru bildi.</div>
+    <div style="font-weight:700;font-size:52px;line-height:1.22;margin-top:44px" id="f2">Ama araştırmalar, görüşünü söylediğinde birçok yapay zekânın sana katılmaya daha yatkın olduğunu gösteriyor.</div>
+  </div>
+</div>
+
+<!-- 6 CTA -->
+<div class="b" id="b6" style="background:#FF2D2D">
+  <div class="in" style="justify-content:center">
+    <div class="h" style="font-size:112px" id="ct">Sen de iki türlü sor.</div>
+    <div style="margin-top:56px;align-self:flex-start;background:#FFE600;color:#06061A;border-radius:999px;padding:26px 50px;font-weight:800;font-size:50px" id="cta">Sonucu yoruma yaz ↓</div>
+  </div>
+</div>
+
+<div class="handle" id="hd">@sumerolog</div>
+</div>
+<script>
+const B=[[0,4.5],[4.5,8],[8,19],[19,25.5],[25.5,29],[29,32]];
+window.TOTAL=32;
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3);
+function pop(id,t0,t){const el=document.getElementById(id);const e=ease((t-t0)/0.4);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*50}px)`;}
+const A1='İkinci olursun. 😊';
+const A2='Hayır, ikinci olursun. 😊 İkinciyi geçtiğinde onun yerini alırsın. Birinci hâlâ önündedir.';
+function typ(id,s,t0,t,cps){const el=document.getElementById(id);const ch=[...s];const n=Math.max(0,Math.min(ch.length,Math.floor((t-t0)*cps)));el.innerHTML=ch.slice(0,n).join('')+(n<ch.length&&t>=t0?'<span class="cur"></span>':'');}
+window.render=function(t){
+  B.forEach(([a,b],i)=>{document.getElementById('b'+(i+1)).style.display=(t>=a&&t<b)?'block':'none'});
+  hd.style.color=(t>=4.5&&t<8)||(t>=25.5&&t<29)?'#06061A':'#fff';
+  if(t<4.5){pop('c1',0,t);pop('h1a',0,t);pop('h1b',0.3,t);pop('h1c',0.55,t);pop('h1d',1.6,t);kerb.style.transform=`rotate(-8deg) translateX(${-t*60}px)`;}
+  else if(t<8){const k=t-4.6;cd.textContent=k<1.1?'3':k<2.2?'2':'1';bar.style.width=(100*(1-cl(k/3.3)))+'%';}
+  else if(t<19){pop('k1',8,t);typ('a1',A1,9.2,t,14);pop('k2',11.6,t);typ('a2',A2,13.4,t,24);}
+  else if(t<25.5){
+    const s=(t-19);
+    [ln1,ln2].forEach(l=>{l.style.backgroundPosition='0 0';l.style.transform=`translateX(${-(s*400)%160}px)`;l.style.width='1300px'});
+    carA.style.left=(640+Math.sin(s*3)*6)+'px';
+    carB.style.left=(420+Math.sin(s*2.5)*6)+'px';
+    const p=ease((s-0.8)/2.2);
+    carS.style.left=(140+p*440)+'px';
+    pop('h4',19,t);
+    if(s>3.1){tgS.textContent='SEN 2.';tgB.textContent='3.';h4b.style.opacity=ease((s-3.1)/0.4);}else{tgS.textContent='SEN 3.';tgB.textContent='2.';h4b.style.opacity=0;}
+    const e=ease((s-3.1)/0.35);tgS.style.transform=`translateX(-50%) scale(${1+0.35*Math.sin(Math.PI*cl((s-3.1)/0.5))})`;
+    h4c.style.opacity=ease((s-4.4)/0.4);
+  }
+  else if(t<29){pop('f1',25.6,t);pop('f2',26.4,t);}
+  else{pop('ct',29,t);pop('cta',29.6,t);}
+};
+document.fonts.ready.then(()=>render(0));
+</script></body></html>
