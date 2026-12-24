@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang='tr'><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-SemiBold.ttf);font-weight:600}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#06060A;font-family:P,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden}
+.b{position:absolute;inset:0;display:none;overflow:hidden}
+.in{position:absolute;inset:0;padding:260px 84px 340px;box-sizing:border-box;display:flex;flex-direction:column}
+.y{color:#FFD400}.c{color:#00E5FF}
+.h{font-weight:800;line-height:1.06;letter-spacing:-2px}
+.chip{display:inline-block;align-self:flex-start;background:#FFD400;color:#06060A;font-weight:800;font-size:30px;letter-spacing:3px;padding:10px 22px;border-radius:10px;margin-bottom:22px}
+.lab{position:absolute;right:84px;bottom:270px;background:#06060A;color:#00E5FF;font-weight:700;font-size:24px;letter-spacing:3px;padding:8px 16px;border-radius:8px;border:2px solid #00E5FF;z-index:8}
+.handle{position:absolute;left:84px;bottom:270px;font-weight:700;font-size:30px;letter-spacing:2px;color:#fff;z-index:9}
+.mos{position:absolute;inset:-120px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mos div{aspect-ratio:3/4;border-radius:22px;background-size:cover;background-position:center}
+.phone{position:absolute;left:250px;top:610px;width:580px;height:960px;border-radius:70px;background:#121218;border:14px solid #2A2A33;box-sizing:border-box;overflow:hidden;box-shadow:0 0 0 6px #00E5FF}
+.scr{position:absolute;inset:0;padding:70px 22px 0;box-sizing:border-box}
+.notch{position:absolute;top:18px;left:50%;width:150px;height:34px;margin-left:-75px;background:#06060A;border-radius:20px;z-index:5}
+.bar{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:36px;margin:4px 6px 20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.t{aspect-ratio:3/4;border-radius:8px;background-size:cover;background-position:center;position:relative}
+.t .k{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:4px solid #fff;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#06060A}
+.t.on{outline:6px solid #FFD400;outline-offset:-6px}
+.t.on .k{background:#FFD400;border-color:#FFD400}
+.cnt{position:absolute;left:22px;right:22px;bottom:30px;background:#FFD400;color:#06060A;border-radius:18px;font-weight:800;font-size:34px;padding:22px;text-align:center;z-index:6}
+.tpl{display:flex;flex-direction:column;gap:18px}
+.tc{height:220px;border-radius:22px;display:flex;align-items:flex-end;padding:20px 24px;box-sizing:border-box;font-weight:800;font-size:40px;background-size:cover;background-position:center;position:relative;overflow:hidden;border:6px solid transparent}
+.tc::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.85))}
+.tc span{position:relative}
+.tc.on{border-color:#FFD400}
+.trk{display:flex;align-items:center;gap:18px;padding:20px 10px;border-bottom:2px solid #2A2A33;font-weight:700;font-size:32px}
+.trk i{display:block;width:70px;height:70px;border-radius:14px;flex:none}
+.trk.on{color:#FFD400;font-weight:800}
+.wave{position:absolute;left:22px;right:22px;bottom:40px;height:150px;display:flex;align-items:center;gap:5px}
+.wave b{flex:1;background:#00E5FF;border-radius:3px}
+.mk{position:absolute;top:-6px;bottom:-6px;width:6px;background:#FFD400;border-radius:3px}
+.play{position:absolute;left:0;right:0;top:0;height:700px;background-size:cover;background-position:center}
+.ph{position:absolute;left:22px;right:22px;bottom:230px;height:16px;border-radius:8px;background:#2A2A33;overflow:hidden}
+.ph div{height:100%;background:#FFD400}
+.tap{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:8px solid #FFD400;background:rgba(255,212,0,.25);z-index:20;opacity:0;pointer-events:none}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:3;pointer-events:none}
+.fact{display:flex;gap:28px;align-items:flex-start;margin:26px 0;font-weight:700;font-size:54px;line-height:1.18}
+.fact .n{flex:none;width:92px;height:92px;border-radius:22px;background:#06060A;color:#FFD400;font-weight:800;font-size:54px;display:flex;align-items:center;justify-content:center}
+</style></head><body><div id="stage">
+
+<!-- 1 kanca -->
+<div class="b" id="b1">
+  <div class="mos" id="mos"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,10,.96) 0%,rgba(6,6,10,.88) 50%,rgba(6,6,10,.35) 100%)"></div>
+  <div class="in">
+    <div class="chip" id="c1">YIL SONU</div>
+    <div class="h" style="font-size:118px" id="h1a">Galerinden <span style="background:#FFD400;color:#06060A;padding:0 18px;border-radius:16px">10 fotoğraf</span> seç.</div>
+    <div class="h c" style="font-size:96px;margin-top:34px" id="h1b">Telefonun yıl sonu videosunu kurgulasın.</div>
+  </div>
+</div>
+
+<!-- 2 adım 1: seç -->
+<div class="b" id="b2">
+  <div class="in">
+    <div class="chip">ADIM 1 · ANLARI SEÇ</div>
+    <div class="h" style="font-size:68px">Google Fotoğraflar'da <span class="y">video oluşturucuyu</span> aç, en sevdiğin kareleri işaretle.</div>
+  </div>
+  <div class="phone"><div class="notch"></div>
+    <div class="scr"><div class="bar"><span>Fotoğraflar</span><span style="font-size:28px;color:#00E5FF">Oluştur</span></div><div class="grid" id="g2"></div></div>
+    <div class="cnt" id="cnt2">0 seçildi</div>
+  </div>
+  <div class="tap" id="tp2"></div>
+  <div class="lab">CANLANDIRMA</div>
+</div>
+
+<!-- 3 adım 2: şablon -->
+<div class="b" id="b3">
+  <div class="in">
+    <div class="chip">ADIM 2 · ŞABLON</div>
+    <div class="h" style="font-size:68px">Bir <span class="y">şablon</span> seç: filtre, yazı tipi ve müzik hazır gelir.</div>
+  </div>
+  <div class="phone"><div class="notch"></div>
+    <div class="scr"><div class="bar"><span>Şablonlar</span></div>
+      <div class="tpl"><div class="tc" id="tc1"><span>Parıltı</span></div><div class="tc" id="tc2"><span>Kış masalı</span></div><div class="tc" id="tc3"><span>Hızlı tempo</span></div></div>
+    </div>
+  </div>
+  <div class="tap" id="tp3"></div>
+  <div class="lab">CANLANDIRMA</div>
+</div>
+
+<!-- 4 adım 3: müzik -->
+<div class="b" id="b4">
+  <div class="in">
+    <div class="chip">ADIM 3 · MÜZİK</div>
+    <div class="h" style="font-size:68px">Bir parça seç. Uygulama <span class="y">ritmi</span> bulur.</div>
+  </div>
+  <div class="phone"><div class="notch"></div>
+    <div class="scr"><div class="bar"><span>Müzik</span></div>
+      <div class="trk"><i style="background:#FF2D2D"></i>Neşeli · 0:30</div>
+      <div class="trk on" id="tk2"><i style="background:#FFD400"></i>Enerjik · 0:30</div>
+      <div class="trk"><i style="background:#00E5FF"></i>Sakin · 0:30</div>
+      <div class="trk"><i style="background:#7B2BFF"></i>Dramatik · 0:30</div>
+    </div>
+    <div class="wave" id="w4"></div>
+  </div>
+  <div class="tap" id="tp4"></div>
+  <div class="lab">CANLANDIRMA</div>
+</div>
+
+<!-- 5 sonuç -->
+<div class="b" id="b5">
+  <div class="in">
+    <div class="chip" style="background:#00E5FF">SONUÇ</div>
+    <div class="h" style="font-size:72px">Her kesme <span class="y">vuruşa</span> oturur.</div>
+  </div>
+  <div class="phone"><div class="notch"></div>
+    <div class="play" id="pl"></div><div class="flash" id="fl"></div>
+    <div class="ph"><div id="phb"></div></div>
+    <div class="wave" id="w5" style="z-index:4"></div>
+  </div>
+  <div class="lab">CANLANDIRMA</div>
+</div>
+
+<!-- 6 bilgiler -->
+<div class="b" id="b6" style="background:#FFD400">
+  <div class="in" style="justify-content:center;color:#06060A">
+    <div class="h" style="font-size:92px;margin-bottom:24px">Bilmen gerekenler</div>
+    <div class="fact" id="f1"><div class="n">1</div>Şarkıyı değiştirirsen kurgu yeni ritme göre kendini ayarlar.</div>
+    <div class="fact" id="f2"><div class="n">2</div>Sonra klipleri ve başlıkları elle de düzenleyebilirsin.</div>
+  </div>
+</div>
+
+<!-- 7 CTA -->
+<div class="b" id="b7" style="background:#06060A">
+  <div class="in" style="justify-content:center">
+    <div class="h y" style="font-size:112px" id="ct">Yılının 10 karesini seçtin mi?</div>
+    <div class="h" style="font-size:64px;margin-top:40px" id="ct2">Videoyu kime göndereceğini yoruma yaz.</div>
+    <div style="margin-top:60px;align-self:flex-start;background:#00E5FF;color:#06060A;border-radius:999px;padding:26px 50px;font-weight:800;font-size:50px" id="cta">Kaydet, yılbaşında lazım ↗</div>
+  </div>
+</div>
+
+<div class="handle" id="hd">@sumerolog</div>
+</div>
+<script>
+const B=[[0,4],[4,10.5],[10.5,15.5],[15.5,20.5],[20.5,25.5],[25.5,28.5],[28.5,31.5]];
+window.TOTAL=31.5;
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3);
+function pop(id,t0,t){const el=document.getElementById(id);const e=ease((t-t0)/0.4);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*50}px)`;}
+const P=i=>`url(file:///root/ig-assets/25-aralik-yilsonu/src/p${i%10}.jpg)`;
+// mozaik
+(function(){let h='';for(let i=0;i<28;i++)h+=`<div style="background-image:${P((i*3)%10)}"></div>`;mos.innerHTML=h})();
+// galeri: 12 kare, 10'u seçilir
+const ORD=[0,2,3,5,6,7,8,9,10,11]; // seçilen hücreler
+(function(){let h='';for(let i=0;i<12;i++)h+=`<div class="t" id="gt${i}" style="background-image:${P(i==1?4:i==4?1:i)}"><div class="k"></div></div>`;g2.innerHTML=h})();
+[tc1,tc2,tc3].forEach((e,i)=>e.style.backgroundImage=P([5,8,9][i]));
+function wave(id){const w=document.getElementById(id);let h='';for(let i=0;i<46;i++)h+=`<b style="height:${20+Math.abs(Math.sin(i*1.7)*70+Math.sin(i*.6)*40)}%"></b>`;[0.12,0.3,0.48,0.66,0.84].forEach(p=>h+=`<div class="mk" style="left:${p*100}%"></div>`);w.innerHTML=h}
+wave('w4');wave('w5');
+function tap(id,x,y,t0,t){const el=document.getElementById(id);const k=(t-t0)/0.5;if(k<0||k>1){el.style.opacity=0;return}el.style.left=x+'px';el.style.top=y+'px';el.style.opacity=1-k*0.8;el.style.transform=`scale(${0.6+0.7*ease(k)})`}
+// hücre merkezleri (sahne koordinatı)
+function cell(i){const col=i%4,row=Math.floor(i/4);return [286+col*128.5+61, 772+row*169.3+82]}
+window.render=function(t){
+  B.forEach(([a,b],i)=>{document.getElementById('b'+(i+1)).style.display=(t>=a&&t<b)?'block':'none'});
+  hd.style.color=(t>=25.5&&t<28.5)?'#06060A':'#fff';
+  if(t<4){pop('c1',0,t);pop('h1a',0.05,t);pop('h1b',0.55,t);mos.style.transform=`translateY(${-t*40}px) rotate(-4deg)`;}
+  else if(t<10.5){const n=Math.min(10,Math.max(0,Math.floor((t-5.2)/0.42)+1));
+    for(let i=0;i<12;i++){const k=ORD.indexOf(i);const on=k>=0&&k<n;const e=document.getElementById('gt'+i);e.className='t'+(on?' on':'');e.firstChild.textContent=on?(k+1):''}
+    cnt2.textContent=n+' seçildi'+(n>=10?' · İleri ›':'');cnt2.style.background=n>=10?'#00E5FF':'#FFD400';
+    if(n>=1&&n<=10){const [x,y]=cell(ORD[n-1]);tap('tp2',x,y,5.2+(n-1)*0.42,t)}else tap('tp2',0,0,99,t);}
+  else if(t<15.5){const s=t>=12.2;tc2.className='tc'+(s?' on':'');tc1.className='tc';tc3.className='tc';tap('tp3',540,960,11.8,t);}
+  else if(t<20.5){const w=document.querySelectorAll('#w4 b');w.forEach((b,i)=>b.style.opacity=(t>17&&((t*4+i*0.2)%1<0.5))?1:0.55);
+    document.querySelectorAll('#w4 .mk').forEach((m,i)=>m.style.opacity=t>17.5+i*0.35?1:0);tap('tp4',540,850,16.3,t);}
+  else if(t<25.5){const T=t-20.5;const beat=0.6;const k=Math.floor(T/beat);pl.style.backgroundImage=P(k);
+    const f=(T%beat)/beat;fl.style.opacity=f<0.12?0.3*(1-f/0.12):0;pl.style.transform=`scale(${1.08-0.08*f})`;
+    phb.style.width=(T/5*100)+'%';
+    document.querySelectorAll('#w5 b').forEach((b,i)=>b.style.opacity=(i/46<T/5)?1:0.35);}
+  else if(t<28.5){pop('f1',25.6,t);pop('f2',26.8,t);}
+  else{pop('ct',28.5,t);pop('ct2',29.0,t);pop('cta',29.5,t);}
+};
+document.fonts.ready.then(()=>render(0));
+</script></body></html>
