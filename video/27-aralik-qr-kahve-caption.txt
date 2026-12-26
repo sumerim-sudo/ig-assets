@@ -1,0 +1,13 @@
+Kahve dökülmüş bir QR kodu hâlâ okunur mu?
+
+Denedim. Aynı adresi iki ayrı QR koda çevirdim: biri M, biri H hata düzeltme düzeyinde. Üstlerine adım adım büyüyen bir kahve lekesi koydum ve her adımda iki farklı okuyucu yazılımıyla okuttum.
+
+M düzeyindeki kod, alanının %6,3'ü kapalıyken okundu, %7,2'de okunmaz oldu. H düzeyindeki kod %15,4'e kadar dayandı, %18,3'te iki okuyucu da okuyamadı.
+
+Bunu sağlayan, verinin yanına eklenen yedek veri. En yüksek düzeyde kod sözcüklerinin yaklaşık %30'u bozulsa bile geri hesaplanabiliyor. Leke kodun önemli bir yerine denk gelirse sınıra daha erken varılıyor.
+
+Senin tahminin A mıydı, B mi, C mi? Yoruma yaz. QR bastıracaksan bu videoyu kaydet.
+
+Kodlar ve leke bilgisayarda üretildi, okuma sonuçları gerçek.
+
+#qrkod #deney #teknoloji #bilim #sumerolog

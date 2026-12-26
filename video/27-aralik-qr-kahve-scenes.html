@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang='tr'><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-SemiBold.ttf);font-weight:600}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0B0B0F;font-family:P,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden}
+.b{position:absolute;inset:0;display:none;overflow:hidden}
+.in{position:absolute;inset:0;padding:260px 84px 340px;box-sizing:border-box;display:flex;flex-direction:column}
+.l{color:#C8FF00}.p{color:#FF2E7E}
+.h{font-weight:800;line-height:1.06;letter-spacing:-2px}
+.chip{display:inline-block;align-self:flex-start;background:#C8FF00;color:#0B0B0F;font-weight:800;font-size:30px;letter-spacing:3px;padding:10px 22px;border-radius:10px;margin-bottom:22px}
+.handle{position:absolute;left:84px;bottom:270px;font-weight:700;font-size:30px;letter-spacing:2px;color:#fff;z-index:9}
+.qr{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 0 0 8px #C8FF00}
+.qr img{display:block;width:100%;height:100%}
+.opt{display:flex;align-items:center;gap:30px;margin:18px 0;background:#1A1A22;border:5px solid #2C2C38;border-radius:28px;padding:26px 34px;font-weight:800;font-size:68px}
+.opt i{font-style:normal;width:96px;height:96px;border-radius:22px;background:#FF2E7E;color:#0B0B0F;display:flex;align-items:center;justify-content:center;font-size:56px}
+.cd{position:absolute;right:84px;top:260px;width:150px;height:150px;border-radius:50%;border:10px solid #C8FF00;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:84px;color:#C8FF00}
+.pair{display:flex;gap:40px;margin-top:40px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center}
+.lv{font-weight:800;font-size:46px;margin-bottom:22px}
+.lv span{background:#fff;color:#0B0B0F;border-radius:10px;padding:2px 16px}
+.cov{font-weight:800;font-size:88px;margin-top:26px;letter-spacing:-2px}
+.cov small{font-size:34px;color:#aaa;letter-spacing:0;display:block;text-align:center;font-weight:700}
+.st{margin-top:20px;font-weight:800;font-size:38px;padding:14px 26px;border-radius:14px;letter-spacing:2px}
+.ok{background:#C8FF00;color:#0B0B0F}.half{background:#FFB000;color:#0B0B0F}.no{background:#FF2E7E;color:#0B0B0F}
+.res{background:#1A1A22;border-radius:30px;padding:34px 40px;margin:20px 0;border-left:18px solid #C8FF00}
+.res b{display:block;font-weight:800;font-size:54px;margin-bottom:8px}
+.res div{font-weight:700;font-size:44px;line-height:1.25}
+.bars{margin-top:40px}
+.bar{display:flex;align-items:center;gap:24px;margin:22px 0;font-weight:800;font-size:52px}
+.bar em{font-style:normal;width:80px;color:#0B0B0F;background:#fff;border-radius:14px;text-align:center}
+.bar .t{height:70px;background:#FF2E7E;border-radius:12px}
+.bar span{min-width:160px}
+.note{font-weight:700;font-size:42px;line-height:1.3;margin-top:36px;color:#fff;background:#2A0A18;border:4px solid #FF2E7E;border-radius:24px;padding:26px 32px}
+</style></head><body><div id="stage">
+
+<!-- 1 kanca -->
+<div class="b" id="b1">
+  <div class="in">
+    <div class="chip">GERÇEK DENEY</div>
+    <div class="h" style="font-size:112px" id="h1">Kahve dökülmüş bir <span class="p">QR kodu</span> hâlâ okunur mu?</div>
+    <div class="qr" id="q1" style="width:640px;height:640px;margin:70px auto 0"><img src="../27-aralik-qr-kahve/src/H-22.png"></div>
+  </div>
+</div>
+
+<!-- 2 tahmin -->
+<div class="b" id="b2">
+  <div class="in">
+    <div class="chip" style="background:#FF2E7E">ÖNCE SEN TAHMİN ET</div>
+    <div class="h" style="font-size:80px;margin-bottom:40px;padding-right:170px">Kodun ne kadarı kapanınca okunmaz olur?</div>
+    <div class="opt" id="o1"><i>A</i>yaklaşık %5</div>
+    <div class="opt" id="o2"><i>B</i>yaklaşık %15</div>
+    <div class="opt" id="o3"><i>C</i>yaklaşık %50</div>
+  </div>
+  <div class="cd" id="cd">3</div>
+</div>
+
+<!-- 3 test -->
+<div class="b" id="b3">
+  <div class="in">
+    <div class="chip">TEST · HER ADIMDA OKUTULDU</div>
+    <div class="h" style="font-size:66px">Aynı adres, iki farklı <span class="l">hata düzeltme</span> düzeyi. Leke büyüyor.</div>
+    <div class="pair">
+      <div class="col"><div class="lv"><span>M</span> düzeyi</div><div class="qr" style="width:440px;height:440px"><img id="iM" src="../27-aralik-qr-kahve/src/M-00.png"></div><div class="cov" id="cM">%0</div><div class="st ok" id="sM">OKUNDU</div></div>
+      <div class="col"><div class="lv"><span>H</span> düzeyi</div><div class="qr" style="width:440px;height:440px"><img id="iH" src="../27-aralik-qr-kahve/src/H-00.png"></div><div class="cov" id="cH">%0</div><div class="st ok" id="sH">OKUNDU</div></div>
+    </div>
+    <div style="font-weight:700;font-size:36px;margin-top:40px;color:#bbb;text-align:center">yüzde: lekenin kapladığı kod alanı · 2 ayrı okuyucu yazılımı</div>
+  </div>
+</div>
+
+<!-- 4 sonuç -->
+<div class="b" id="b4">
+  <div class="in" style="justify-content:center">
+    <div class="h" style="font-size:96px;margin-bottom:30px">Sonuç</div>
+    <div class="res" id="r1"><b>M düzeyi</b><div>%6,3 kapalıyken okundu.<br><span class="p">%7,2'de</span> durdu.</div></div>
+    <div class="res" id="r2"><b>H düzeyi</b><div>%15,4 kapalıyken okundu.<br><span class="p">%18,3'te</span> ikisi de durdu.</div></div>
+    <div class="h l" style="font-size:62px;margin-top:30px" id="r3">Cevap: kodun düzeyine bağlı.</div>
+  </div>
+</div>
+
+<!-- 5 neden -->
+<div class="b" id="b5">
+  <div class="in">
+    <div class="chip">NEDEN?</div>
+    <div class="h" style="font-size:66px">QR kod, verinin yanına <span class="l">yedek veri</span> ekler. Eksik kalan kısım bu yedekle yeniden hesaplanır.</div>
+    <div class="bars">
+      <div class="bar"><em>L</em><span>~%7</span><div class="t" id="t1"></div></div>
+      <div class="bar"><em>M</em><span>~%15</span><div class="t" id="t2"></div></div>
+      <div class="bar"><em>Q</em><span>~%25</span><div class="t" id="t3"></div></div>
+      <div class="bar"><em>H</em><span>~%30</span><div class="t" id="t4"></div></div>
+    </div>
+    <div class="note" id="nt">Bu yüzdeler kurtarılabilen veri payı. Leke kodun önemli bir yerine denk gelirse sınır daha erken gelir.</div>
+  </div>
+</div>
+
+<!-- 6 CTA -->
+<div class="b" id="b6" style="background:#C8FF00">
+  <div class="in" style="justify-content:center;color:#0B0B0F">
+    <div class="h" style="font-size:108px" id="ct">Tahminin tuttu mu?</div>
+    <div class="h" style="font-size:64px;margin-top:36px" id="ct2">A, B ya da C? Yoruma yaz.</div>
+    <div style="margin-top:60px;align-self:flex-start;background:#0B0B0F;color:#C8FF00;border-radius:999px;padding:26px 50px;font-weight:800;font-size:46px" id="cta">QR basacaksan H düzeyi ↗</div>
+  </div>
+</div>
+
+<div class="handle" id="hd">@sumerolog</div>
+</div>
+<script>
+const D={"M": [[0.0, 2], [0.0, 2], [0.1, 2], [0.3, 2], [0.5, 2], [0.8, 2], [1.2, 2], [1.6, 2], [2.1, 2], [2.6, 2], [3.2, 2], [3.9, 2], [4.6, 2], [5.4, 2], [6.3, 2], [7.2, 0], [8.2, 0], [9.2, 0], [10.3, 0], [11.5, 0], [12.8, 0], [14.1, 0], [15.4, 0], [16.9, 0], [18.4, 0], [19.9, 0], [21.5, 0], [23.2, 0], [25.0, 0], [26.8, 0], [28.6, 0], [30.6, 0], [32.6, 0], [34.6, 0], [36.8, 0]], "H": [[0.0, 2], [0.0, 2], [0.1, 2], [0.3, 2], [0.5, 2], [0.8, 2], [1.2, 2], [1.6, 2], [2.1, 2], [2.6, 2], [3.2, 2], [3.9, 2], [4.6, 2], [5.4, 2], [6.3, 2], [7.2, 2], [8.2, 2], [9.2, 2], [10.3, 2], [11.5, 2], [12.7, 2], [14.0, 2], [15.4, 2], [16.8, 1], [18.3, 0], [19.9, 0], [21.5, 0], [23.2, 0], [24.9, 0], [26.7, 0], [28.6, 0], [30.5, 0], [32.6, 0], [34.6, 0], [36.7, 0]]};
+const B=[[0,3.5],[3.5,8],[8,19],[19,23.5],[23.5,28],[28,31.5]];
+window.TOTAL=31.5;
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3);
+function pop(id,t0,t){const el=document.getElementById(id);const e=ease((t-t0)/0.4);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*50}px)`;}
+const pad=i=>String(i).padStart(2,'0');
+const fmt=v=>'%'+String(v).replace('.',',');
+function setQ(k,i){const r=D[k][i];document.getElementById('i'+k).src=`../27-aralik-qr-kahve/src/${k}-${pad(i)}.png`;
+  document.getElementById('c'+k).textContent=fmt(r[0]);const s=document.getElementById('s'+k);
+  s.className='st '+(r[1]==2?'ok':r[1]==1?'half':'no');s.textContent=r[1]==2?'OKUNDU':r[1]==1?'1/2 OKUDU':'OKUNMADI';}
+window.render=function(t){
+  B.forEach(([a,b],i)=>{document.getElementById('b'+(i+1)).style.display=(t>=a&&t<b)?'block':'none'});
+  hd.style.color=(t>=28)?'#0B0B0F':'#fff';
+  if(t<3.5){pop('h1',0,t);const q=document.getElementById('q1');const e=ease(t/0.6);q.style.transform=`scale(${0.85+0.15*e}) rotate(${(1-e)*-6}deg)`;q.style.opacity=e;}
+  else if(t<8){['o1','o2','o3'].forEach((id,i)=>pop(id,3.7+i*0.25,t));cd.textContent=t<5?'3':t<6?'2':t<7?'1':'?';}
+  else if(t<19){const n=D.M.length-1;const i=Math.min(n,Math.floor(cl((t-8.6)/9.2)*n));setQ('M',i);setQ('H',i);}
+  else if(t<23.5){pop('r1',19.1,t);pop('r2',19.9,t);pop('r3',21.2,t);}
+  else if(t<28){[7,15,25,30].forEach((v,i)=>{document.getElementById('t'+(i+1)).style.width=(ease((t-23.9-i*0.25)/0.6)*v*15)+'px'});pop('nt',25.4,t);}
+  else{pop('ct',28.1,t);pop('ct2',28.5,t);pop('cta',29,t);}
+};
+document.fonts.ready.then(()=>render(0));
+</script></body></html>
