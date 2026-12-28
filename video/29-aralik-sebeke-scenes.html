@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang='tr'><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-SemiBold.ttf);font-weight:600}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#05060D;font-family:P,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden}
+.b{position:absolute;inset:0;display:none;overflow:hidden}
+.in{position:absolute;inset:0;padding:260px 84px 340px;box-sizing:border-box;display:flex;flex-direction:column}
+.c{color:#00E5FF}.o{color:#FF6A00}.y{color:#FFE600}
+.h{font-weight:800;line-height:1.06;letter-spacing:-2px}
+.chip{display:inline-block;align-self:flex-start;background:#00E5FF;color:#05060D;font-weight:800;font-size:30px;letter-spacing:3px;padding:10px 22px;border-radius:10px;margin-bottom:24px}
+.handle{position:absolute;left:84px;bottom:270px;font-weight:700;font-size:30px;letter-spacing:2px;color:#fff;z-index:9}
+.phone{width:520px;height:760px;border-radius:70px;background:#12131F;border:12px solid #2B2D44;box-shadow:0 0 0 6px #00E5FF;position:relative;overflow:hidden;margin:56px auto 0}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:30px 44px 0;font-weight:800;font-size:34px}
+.bars{display:flex;align-items:flex-end;gap:7px;height:40px}
+.bars i{display:block;width:12px;background:#fff;border-radius:3px}
+.bub{position:absolute;right:30px;width:330px;background:#FF6A00;color:#05060D;border-radius:36px 36px 8px 36px;padding:22px 26px;font-weight:800;font-size:38px}
+.pic{height:200px;border-radius:22px;margin-bottom:16px;background:linear-gradient(160deg,#FFE600 0%,#FF6A00 45%,#C4003A 100%);position:relative;overflow:hidden}
+.pic s{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px #FFE600}
+.sending{position:absolute;right:34px;bottom:120px;font-weight:700;font-size:34px;color:#ccc;display:flex;gap:16px;align-items:center}
+.spin{width:38px;height:38px;border:6px solid #444;border-top-color:#00E5FF;border-radius:50%}
+.big{font-weight:800;font-size:250px;line-height:1;letter-spacing:-8px}
+.stamp{margin-top:44px;background:#FF6A00;color:#05060D;font-weight:800;font-size:58px;line-height:1.12;padding:30px 36px;border-radius:24px;transform-origin:left center}
+svg text{font-family:P}
+.cap{display:flex;height:96px;border-radius:18px;overflow:hidden;border:6px solid #00E5FF;margin-top:20px;gap:4px;background:#05060D}
+.cap div{background:#00E5FF;flex:1}
+.lbl{font-weight:700;font-size:38px;margin-top:26px;display:flex;justify-content:space-between}
+.arr{display:flex;align-items:center;margin:30px 0 6px}
+.arr .shaft{background:#00E5FF;border-radius:16px 0 0 16px}
+.arr .head{width:0;height:0;border-top:solid transparent;border-bottom:solid transparent;border-left:solid #00E5FF}
+.al{font-weight:800;font-size:52px;letter-spacing:2px}
+.tip{display:flex;gap:28px;align-items:center;background:#141628;border-left:18px solid #FFE600;border-radius:26px;padding:28px 34px;margin:16px 0;font-weight:800;font-size:50px;line-height:1.15}
+.tip em{font-style:normal;flex:none;width:86px;height:86px;border-radius:50%;background:#FFE600;color:#05060D;display:flex;align-items:center;justify-content:center;font-size:52px}
+</style></head><body><div id="stage">
+
+<!-- 1 kanca -->
+<div class="b" id="b1"><div class="in">
+  <div class="h" style="font-size:96px" id="h1">Telefon <span class="c">tam çekiyor.</span> Peki yılbaşı mesajı neden gitmiyor?</div>
+  <div class="phone" id="ph1">
+    <div class="sb"><span>00:00</span><span class="bars"><i style="height:12px"></i><i style="height:20px"></i><i style="height:28px"></i><i style="height:40px"></i></span></div>
+    <div class="bub" style="top:150px"><div class="pic"><s style="left:60px;top:50px"></s><s style="left:180px;top:30px"></s><s style="left:240px;top:110px"></s><s style="left:110px;top:130px"></s></div>Mutlu yıllar!</div>
+    <div class="sending"><div class="spin" id="sp1"></div><span>Gönderiliyor…</span></div>
+  </div>
+</div></div>
+
+<!-- 2 çubuklar -->
+<div class="b" id="b2"><div class="in">
+  <div class="chip">O ÇUBUKLAR NEYİ GÖSTERİR?</div>
+  <div style="display:flex;align-items:flex-end;gap:30px;height:330px;margin:20px 0 30px" id="bb">
+    <div id="k1" style="width:120px;background:#00E5FF;border-radius:16px;height:90px"></div>
+    <div id="k2" style="width:120px;background:#00E5FF;border-radius:16px;height:160px"></div>
+    <div id="k3" style="width:120px;background:#00E5FF;border-radius:16px;height:240px"></div>
+    <div id="k4" style="width:120px;background:#00E5FF;border-radius:16px;height:330px"></div>
+  </div>
+  <div class="h" style="font-size:70px" id="t2">Sinyalin <span class="c">gücünü</span>: telefonun en yakın baz istasyonunu ne kadar iyi duyduğunu.</div>
+  <div class="stamp" id="st2">İstasyonda sana yer kalıp kalmadığını göstermez.</div>
+</div></div>
+
+<!-- 3 paylaşım -->
+<div class="b" id="b3"><div class="in">
+  <div class="h" style="font-size:64px" id="t3">Bir baz istasyonunun kapasitesi, ona bağlı <span class="o">herkes arasında</span> paylaşılır.</div>
+  <svg id="sv" width="912" height="620" viewBox="0 0 912 620" style="margin-top:20px">
+    <g id="lines" stroke="#00E5FF" stroke-width="3" opacity="0.55"></g>
+    <g id="dots"></g>
+    <g transform="translate(456,120)">
+      <path d="M-70 440 L0 0 L70 440" stroke="#fff" stroke-width="14" fill="none" stroke-linejoin="round"/>
+      <path d="M-45 280 L45 280 M-28 170 L28 170 M-55 360 L55 360" stroke="#fff" stroke-width="10"/>
+      <circle cx="0" cy="0" r="26" fill="#FF6A00"/>
+      <path d="M-70 -40 A80 80 0 0 0 -70 40 M70 -40 A80 80 0 0 1 70 40 M-110 -70 A130 130 0 0 0 -110 70 M110 -70 A130 130 0 0 1 110 70" stroke="#FF6A00" stroke-width="10" fill="none" stroke-linecap="round"/>
+    </g>
+    <text id="clk" x="456" y="610" text-anchor="middle" font-size="64" font-weight="800" fill="#FFE600">23:58</text>
+  </svg>
+  <div class="lbl"><span>Kişi başına düşen pay</span><span class="y" id="cnt"></span></div>
+  <div class="cap" id="cap"></div>
+</div></div>
+
+<!-- 4 yön -->
+<div class="b" id="b4"><div class="in">
+  <div class="chip" style="background:#FF6A00">ÜSTELİK</div>
+  <div class="h" style="font-size:66px" id="t4">Şebekeler çoğunlukla <span class="c">indirmeye</span> göre kurulur.</div>
+  <div style="margin-top:50px">
+    <div class="al c">İNDİRME</div>
+    <div class="arr" id="a1"><div class="shaft" style="height:150px;width:700px"></div><div class="head" style="border-top-width:120px;border-bottom-width:120px;border-left-width:140px"></div></div>
+    <div class="al o" style="margin-top:40px">GÖNDERME</div>
+    <div class="arr" id="a2"><div class="shaft" style="height:46px;width:700px;background:#FF6A00"></div><div class="head" style="border-top-width:44px;border-bottom-width:44px;border-left-width:60px;border-left-color:#FF6A00"></div></div>
+  </div>
+  <div class="h" style="font-size:60px;margin-top:56px" id="t4b">Yılbaşı gecesi ise herkes aynı anda <span class="o">fotoğraf ve video gönderir.</span></div>
+</div></div>
+
+<!-- 5 ipuçları -->
+<div class="b" id="b5"><div class="in">
+  <div class="h" style="font-size:68px;margin-bottom:30px" id="t5">Yoğunluk, gece yarısından <span class="y">hemen sonraki dakikalarda</span> zirve yapar.</div>
+  <div class="tip" id="p1"><em>1</em>Mesajı birkaç dakika önce ya da sonra at.</div>
+  <div class="tip" id="p2"><em>2</em>Bir kez gönder, üst üste deneme.</div>
+  <div class="tip" id="p3"><em>3</em>Evdeysen Wi-Fi'a geç.</div>
+</div></div>
+
+<!-- 6 CTA -->
+<div class="b" id="b6" style="background:#FFE600"><div class="in" style="justify-content:center;color:#05060D">
+  <div class="h" style="font-size:100px" id="ct">Yılbaşı mesajı hep geç giden birine gönder.</div>
+  <div style="margin-top:60px;align-self:flex-start;background:#05060D;color:#FFE600;border-radius:999px;padding:26px 50px;font-weight:800;font-size:46px" id="cta">Kaydet, 31'inde lazım ↗</div>
+</div></div>
+
+<div class="handle" id="hd">@sumerolog</div>
+</div>
+<script>
+const B=[[0,3.8],[3.8,9.2],[9.2,17],[17,22.6],[22.6,27.6],[27.6,31]];
+window.TOTAL=31;
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3);
+function pop(id,t0,t){const el=document.getElementById(id);const e=ease((t-t0)/0.4);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*50}px)`;}
+// deterministic people positions
+let s=7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
+const P=[];for(let i=0;i<140;i++){let x,y;do{x=30+rnd()*852;y=40+rnd()*500}while(Math.abs(x-456)<110&&y>60);P.push([x,y])}
+const dots=document.getElementById('dots'),lines=document.getElementById('lines');
+P.forEach(([x,y])=>{dots.insertAdjacentHTML('beforeend',`<circle cx="${x}" cy="${y}" r="11" fill="#FFE600" opacity="0"/>`);lines.insertAdjacentHTML('beforeend',`<line x1="${x}" y1="${y}" x2="456" y2="120" opacity="0"/>`)});
+const DC=dots.children,LC=lines.children,cap=document.getElementById('cap');
+function setN(n){for(let i=0;i<P.length;i++){DC[i].setAttribute('opacity',i<n?1:0);LC[i].setAttribute('opacity',i<n?1:0)}
+  const k=Math.max(1,Math.min(40,n));if(cap.children.length!==k){cap.innerHTML='';for(let i=0;i<k;i++)cap.insertAdjacentHTML('beforeend','<div></div>')}
+  document.getElementById('cnt').textContent=n<=3?'geniş':n<40?'daralıyor':'incecik';}
+window.render=function(t){
+  B.forEach(([a,b],i)=>{document.getElementById('b'+(i+1)).style.display=(t>=a&&t<b)?'block':'none'});
+  hd.style.color=(t>=27.6)?'#05060D':'#fff';
+  if(t<3.8){pop('h1',0,t);const e=ease(t/0.6);ph1.style.transform=`translateY(${(1-e)*120}px)`;ph1.style.opacity=e;sp1.style.transform=`rotate(${t*400}deg)`;}
+  else if(t<9.2){['k1','k2','k3','k4'].forEach((id,i)=>{document.getElementById(id).style.opacity=0.25+0.75*ease((t-3.9-i*0.2)/0.3)});pop('t2',4.6,t);
+    const e=ease((t-6.6)/0.35);st2.style.opacity=e;st2.style.transform=`scale(${1.25-0.25*e}) rotate(${(1-e)*-4}deg)`;}
+  else if(t<17){pop('t3',9.3,t);const p=cl((t-10.4)/5.2);const n=p<0.35?Math.round(1+p/0.35*2):Math.round(3+Math.pow((p-0.35)/0.65,1.6)*137);setN(n);
+    clk.textContent=p<0.35?'23:58':p<0.6?'23:59':'00:00';clk.setAttribute('fill',p<0.6?'#FFE600':'#FF6A00');}
+  else if(t<22.6){pop('t4',17.1,t);['a1','a2'].forEach((id,i)=>{const e=ease((t-17.8-i*0.6)/0.7);const el=document.getElementById(id);el.style.opacity=e;el.style.transform=`translateX(${(e-1)*300}px)`});pop('t4b',19.6,t);}
+  else if(t<27.6){pop('t5',22.7,t);pop('p1',23.9,t);pop('p2',24.6,t);pop('p3',25.3,t);}
+  else{pop('ct',27.7,t);pop('cta',28.4,t);}
+};
+document.fonts.ready.then(()=>render(0));
+</script></body></html>
