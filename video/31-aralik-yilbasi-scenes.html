@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang='tr'><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:P;src:url(file:///root/ig-assets/tools/fonts/Poppins-SemiBold.ttf);font-weight:600}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#07070C;font-family:P,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden}
+.b{position:absolute;inset:0;display:none;overflow:hidden}
+.in{position:absolute;inset:0;padding:260px 84px 340px;box-sizing:border-box;display:flex;flex-direction:column}
+.m{color:#FF2E88}.l{color:#C6FF00}
+.h{font-weight:800;line-height:1.06;letter-spacing:-2px}
+.chip{display:inline-block;align-self:flex-start;background:#C6FF00;color:#07070C;font-weight:800;font-size:30px;letter-spacing:3px;padding:10px 22px;border-radius:10px;margin-bottom:26px}
+.handle{position:absolute;left:84px;bottom:270px;font-weight:700;font-size:30px;letter-spacing:2px;color:#fff;z-index:9}
+.clock{border-radius:36px;padding:34px 40px;box-sizing:border-box}
+.clock .lab{font-weight:800;font-size:34px;letter-spacing:4px}
+.clock .d{font-weight:700;font-size:40px;margin-top:6px}
+.clock .t{font-weight:800;font-size:190px;line-height:1;letter-spacing:-6px;margin-top:10px;font-variant-numeric:tabular-nums}
+.tr{background:#FF2E88;color:#07070C}
+.ki{background:#C6FF00;color:#07070C}
+.photo{width:912px;height:725px;border-radius:30px;overflow:hidden;border:8px solid #C6FF00;box-sizing:border-box;margin-top:40px}
+.photo img{width:100%;height:100%;object-fit:cover;transform-origin:50% 45%}
+.map{position:relative;width:1080px;height:611px;margin:40px -84px 0}
+.map img{width:100%;height:100%;display:block}
+.pin{position:absolute;width:34px;height:34px;border-radius:50%;margin:-17px 0 0 -17px}
+.pl{position:absolute;font-weight:800;font-size:34px;white-space:nowrap}
+.tip{display:flex;gap:22px;align-items:flex-start;font-weight:700;font-size:50px;line-height:1.18;margin-top:34px}
+.tip em{font-style:normal;flex:none;width:72px;height:72px;border-radius:50%;background:#FF2E88;color:#07070C;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:40px}
+</style></head><body><div id="stage">
+
+<!-- 1 kanca -->
+<div class="b" id="b1"><div class="in">
+  <div class="chip" id="c1">31 ARALIK</div>
+  <div class="h" style="font-size:104px" id="h1">Türkiye'de saat <span class="m">13.00.</span></div>
+  <div class="h" style="font-size:84px;margin-top:40px" id="h1b">Dünyanın bir yerinde yıl <span class="l">çoktan değişti.</span></div>
+</div></div>
+
+<!-- 2 iki saat -->
+<div class="b" id="b2"><div class="in">
+  <div class="clock tr" id="k1"><div class="lab">TÜRKİYE</div><div class="d">31 Aralık 2026</div><div class="t" id="tt">12:59</div></div>
+  <div class="clock ki" id="k2" style="margin-top:40px"><div class="lab">KİRİTİMATİ ADASI</div><div class="d" id="kd">31 Aralık 2026</div><div class="t" id="kt">23:59</div></div>
+  <div class="h" style="font-size:66px;margin-top:46px" id="t2">Aynı an. <span class="l">İki ayrı yıl.</span></div>
+</div></div>
+
+<!-- 3 fotoğraf -->
+<div class="b" id="b3"><div class="in">
+  <div class="chip" id="c3">UZAYDAN GÖRÜNÜM</div>
+  <div class="h" style="font-size:80px" id="t3">Kiritimati Adası, <span class="l">Kiribati</span></div>
+  <div class="photo" id="ph"><img id="phi" src="31-aralik-yilbasi-foto.jpg"></div>
+  <div class="h" style="font-size:52px;margin-top:40px;line-height:1.15" id="t3b">Pasifik'in ortasında bir mercan adası. Yeni yıla ilk giren yerleşim yeri.</div>
+</div></div>
+
+<!-- 4 harita -->
+<div class="b" id="b4"><div class="in">
+  <div class="h" style="font-size:76px" id="t4">Kiritimati'nin saati <span class="l">UTC+14.</span> Türkiye'ninki <span class="m">UTC+3.</span></div>
+  <div class="map" id="mp"><img src="31-aralik-yilbasi-map.png">
+    <svg width="1080" height="611" style="position:absolute;left:0;top:0"><path id="arc" d="M141 175 Q 540 -40 928 365" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="1200" stroke-dashoffset="1200" stroke-linecap="round"/></svg>
+    <div class="pin" style="left:141px;top:175px;background:#FF2E88;box-shadow:0 0 0 10px rgba(255,46,136,.35)"></div>
+    <div class="pl m" style="left:100px;top:205px">Türkiye</div>
+    <div class="pin" style="left:928px;top:365px;background:#C6FF00;box-shadow:0 0 0 10px rgba(198,255,0,.35)"></div>
+    <div class="pl l" style="left:760px;top:395px">Kiritimati</div>
+  </div>
+  <div style="margin-top:50px;align-self:flex-start;background:#C6FF00;color:#07070C;font-weight:800;font-size:72px;padding:24px 40px;border-radius:24px" id="st4">Arada 11 saat var.</div>
+</div></div>
+
+<!-- 5 açıklama -->
+<div class="b" id="b5"><div class="in">
+  <div class="h" style="font-size:70px;margin-bottom:20px" id="t5">Yani bizim <span class="m">öğle 13.00</span>, onların <span class="l">gece yarısı.</span></div>
+  <div class="tip" id="p1"><em>1</em>Kiribati'nin adaları 180. boylamın iki yanına yayılır.</div>
+  <div class="tip" id="p2"><em>2</em>Ülke, bütün adaları aynı takvim gününde buluşsun diye doğu adalarının saatini ileri aldı.</div>
+  <div class="tip" id="p3"><em>3</em>Türkiye yeni yıla 11 saat sonra girer.</div>
+</div></div>
+
+<!-- 6 CTA -->
+<div class="b" id="b6" style="background:#FF2E88"><div class="in" style="justify-content:center;color:#07070C">
+  <div class="h" style="font-size:96px" id="ct">Bugün 13.00'te "iyi yıllar" diyecek birine gönder.</div>
+  <div style="margin-top:60px;align-self:flex-start;background:#07070C;color:#C6FF00;border-radius:999px;padding:26px 50px;font-weight:800;font-size:46px" id="cta">Kiritimati'de 2027 başladı ↗</div>
+</div></div>
+
+<div class="handle" id="hd">@sumerolog</div>
+</div>
+<script>
+const B=[[0,4],[4,10.4],[10.4,16.6],[16.6,22.4],[22.4,28],[28,31]];
+window.TOTAL=31;
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3);
+const $=id=>document.getElementById(id);
+function pop(id,t0,t){const el=$(id);const e=ease((t-t0)/0.4);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*50}px)`;}
+window.render=function(t){
+  B.forEach(([a,b],i)=>{$('b'+(i+1)).style.display=(t>=a&&t<b)?'block':'none'});
+  $('hd').style.color=(t>=28)?'#07070C':'#fff';
+  if(t<4){$('c1').style.opacity=1;$('h1').style.opacity=1;$('h1').style.transform='none';pop('h1b',1.3,t);}
+  else if(t<10.4){pop('k1',4.05,t);pop('k2',4.4,t);
+    const s=Math.floor(cl((t-5.2)/3)*10);const sec=50+s;
+    if(sec<60){$('tt').textContent='12:59:'+sec;$('kt').textContent='23:59:'+sec;$('kd').textContent='31 Aralık 2026';}
+    else{$('tt').textContent='13:00';$('kt').textContent='00:00';$('kd').textContent='1 Ocak 2027';}
+    $('tt').style.fontSize=sec<60?'150px':'190px';$('kt').style.fontSize=sec<60?'150px':'190px';
+    const f=t>8.2&&t<8.6;$('k2').style.transform=f?'scale(1.04)':'none';
+    pop('t2',8.6,t);}
+  else if(t<16.6){pop('c3',10.45,t);pop('t3',10.6,t);pop('ph',11.0,t);$('phi').style.transform=`scale(${1.0+0.12*cl((t-11)/5.6)})`;pop('t3b',12.6,t);}
+  else if(t<22.4){pop('t4',16.65,t);pop('mp',17.2,t);$('arc').setAttribute('stroke-dashoffset',1200*(1-ease((t-18)/1.6)));const e=ease((t-19.8)/0.35);$('st4').style.opacity=e;$('st4').style.transform=`scale(${1.25-0.25*e})`;}
+  else if(t<28){pop('t5',22.45,t);pop('p1',23.6,t);pop('p2',24.8,t);pop('p3',26.2,t);}
+  else{pop('ct',28.05,t);pop('cta',28.7,t);}
+};
+document.fonts.ready.then(()=>render(0));
+</script></body></html>
